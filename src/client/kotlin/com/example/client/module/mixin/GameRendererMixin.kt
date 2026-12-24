@@ -12,7 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
 class GameRendererMixin {
 
     @Inject(method = ["tiltViewWhenHurt"], at = [At("HEAD")], cancellable = true)
-    private fun deddvisuals\$tiltViewWhenHurt(matrices: MatrixStack, f: Float, ci: CallbackInfo) {
+    private fun deddvisuals$tiltViewWhenHurt(
+        matrices: MatrixStack,
+        f: Float,
+        ci: CallbackInfo
+    ) {
         if (NoHurtCam.enabled) ci.cancel()
     }
 }
